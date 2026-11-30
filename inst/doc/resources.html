@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Package resources</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Package resources</h1>
+
+
+
+<p>Download the packaged schemas and survey example. This article also
+describes the YAML contracts for reference configurations and catalogue
+mappings.</p>
+<p>Use <a href="references.html">Work with reference catalogues</a> for
+reference retrieval and <a href="mapping.html">Catalogue mapping</a> for
+resolution.</p>
+<div id="get-the-resources" class="section level2">
+<h2>Get the resources</h2>
+<p>All schemas and examples are included in the installed package.</p>
+<p>The ZIP archive preserves <code>schema/</code> and
+<code>examples/</code>, including both survey catalogues and their
+relative paths.</p>
+<p>Its file name includes the package version; each schema retains its
+own format version.</p>
+<p>Keep the survey directory together when using its configurations and
+correspondence CSVs locally.</p>
+<p>You can also locate the installed resources:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="co"># Locate the versioned schemas.</span></span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">system.file</span>(<span class="st">&quot;schema&quot;</span>, <span class="at">package =</span> <span class="st">&quot;form.model&quot;</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="co"># Locate all examples, including the private registry template.</span></span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a><span class="fu">system.file</span>(<span class="st">&quot;examples&quot;</span>, <span class="at">package =</span> <span class="st">&quot;form.model&quot;</span>)</span></code></pre></div>
+</div>
+<div id="schemas" class="section level2">
+<h2>Schemas</h2>
+<p>See <a href="model-specification.html">Model specification</a> for
+the form model contract.</p>
+<p>Each reference and mapping configuration declares
+<code>schema_version: &quot;1.0.0&quot;</code>; this version identifies its
+format.</p>
+<p>Catalogue publications, table revisions and correspondence data have
+separate versions or checksums.</p>
+<table>
+<thead>
+<tr class="header">
+<th align="left">File</th>
+<th align="left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>mapping-1.0.0.yaml</code></td>
+<td align="left">Catalogue mapping schema.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>model-1.0.0.yaml</code></td>
+<td align="left">Form model schema.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>references-1.0.0.yaml</code></td>
+<td align="left">Reference configuration schema.</td>
+</tr>
+</tbody>
+</table>
+<p>The reference and mapping schemas use these building blocks:</p>
+<ul>
+<li><code>dialect</code>, <code>contract_version</code> and
+<code>root</code> identify the contract and its starting
+definition.</li>
+<li><code>definitions</code> and <code>ref</code> define and reuse
+nodes.</li>
+<li><code>type</code>, <code>properties</code> and <code>required</code>
+describe values and mandatory fields.</li>
+<li><code>values</code> describes named mapping entries;
+<code>min_items</code> requires a minimum number of entries.</li>
+<li><code>enum</code>, <code>min_length</code>, <code>minimum</code> and
+<code>exclusive_minimum</code> constrain individual values.</li>
+<li><code>environment: true</code> permits a YAML <code>!env</code>
+reference at that location in a reference configuration.</li>
+<li>The mapping schema adds <code>one_of</code>, <code>sequence</code>,
+<code>items</code> and <code>mutually_exclusive</code>.</li>
+</ul>
+<p>Unknown properties, duplicate keys and empty mapping keys are
+invalid.</p>
+<p>YAML expressions are never evaluated. Use the package readers to
+validate these contracts.</p>
+</div>
+<div id="reference-configuration-schema" class="section level2">
+<h2>Reference configuration schema</h2>
+<p><code>references-1.0.0.yaml</code> defines the
+<code>form.references/schema/1</code> dialect.</p>
+<p>Use <code>reference_schema()</code> to inspect it and
+<code>read_reference_configuration()</code> to read a configuration.</p>
+<p>Reading validates the structure and source settings without
+retrieving catalogue data.</p>
+<div id="required-structure" class="section level3">
+<h3>Required structure</h3>
+<ul>
+<li><code>schema_version</code> must be the string
+<code>&quot;1.0.0&quot;</code>.</li>
+<li><code>catalogues</code> contains at least one named catalogue.</li>
+<li>Each catalogue requires <code>source</code> and <code>tables</code>;
+an optional <code>label</code> names it for consumers.</li>
+<li><code>source.url</code> identifies an existing local directory or an
+HTTP(S) catalogue URL.</li>
+<li><code>tables</code> contains at least one table ID, each with at
+least one named lookup column.</li>
+<li>Every lookup declares <code>matching: exact</code> or
+<code>matching: name</code>, plus the boolean
+<code>ignore_case</code>.</li>
+</ul>
+<p>Table IDs and lookup names are exact declarations; lookup names
+identify actual columns.</p>
+<p>Each source directory contains <code>catalogue.yaml</code>,
+<code>catalogue.csv</code> and the CSV files listed in that
+catalogue.</p>
+</div>
+<div id="optional-source-settings" class="section level3">
+<h3>Optional source settings</h3>
+<table style="width:100%;">
+<colgroup>
+<col width="20%" />
+<col width="25%" />
+<col width="54%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>cache</code></td>
+<td>Session temporary path</td>
+<td>Set a path explicitly to reuse files across runs.</td>
+</tr>
+<tr class="even">
+<td><code>timeout</code></td>
+<td><code>60</code></td>
+<td>Positive request timeout in seconds.</td>
+</tr>
+<tr class="odd">
+<td><code>max_connections</code></td>
+<td><code>4</code></td>
+<td>Positive whole-number limit for CSV downloads.</td>
+</tr>
+<tr class="even">
+<td><code>user</code></td>
+<td>Omitted</td>
+<td>User name for HTTPS Basic authentication.</td>
+</tr>
+<tr class="odd">
+<td><code>password</code></td>
+<td>Omitted</td>
+<td>Password, usually supplied through <code>!env</code>.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Relative source and cache paths resolve from the configuration
+file’s directory.</li>
+<li>Omitting <code>cache</code> gives each source a temporary path for
+the current R session.</li>
+<li>Supply <code>user</code> and <code>password</code> together for
+HTTPS Basic authentication.</li>
+<li><code>url</code>, <code>cache</code>, <code>user</code> and
+<code>password</code> accept <code>!env VARIABLE</code>; it names an
+environment variable.</li>
+<li>With <code>prompt = TRUE</code>, the reader can securely request a
+missing environment password.</li>
+<li>A catalogue’s omitted <code>label</code> defaults to its identifier
+when lookups are resolved.</li>
+</ul>
+<p>See <a href="references.html#authenticate-a-private-registry-source">private
+catalogue authentication</a> for the workflow.</p>
+</div>
+<div id="survey-reference-configuration" class="section level3">
+<h3>Survey reference configuration</h3>
+<p>This is the target configuration used by the survey examples.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">schema_version</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;1.0.0&quot;</span></span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="fu">catalogues</span><span class="kw">:</span></span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="at">  </span><span class="fu">code_lists</span><span class="kw">:</span></span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="at">    </span><span class="fu">label</span><span class="kw">:</span><span class="at"> Code lists</span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a><span class="at">    </span><span class="fu">source</span><span class="kw">:</span></span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="at">      </span><span class="fu">url</span><span class="kw">:</span><span class="at"> catalogue/code_lists/</span></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="at">    </span><span class="fu">tables</span><span class="kw">:</span></span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a><span class="at">      </span><span class="fu">stations</span><span class="kw">:</span></span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a><span class="at">        </span><span class="fu">code</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="fu">matching</span><span class="kw">:</span><span class="at"> exact</span><span class="kw">,</span><span class="at"> </span><span class="fu">ignore_case</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span><span class="kw">}</span></span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a><span class="at">      </span><span class="fu">observers</span><span class="kw">:</span></span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a><span class="at">        </span><span class="fu">code</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="fu">matching</span><span class="kw">:</span><span class="at"> exact</span><span class="kw">,</span><span class="at"> </span><span class="fu">ignore_case</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="kw">}</span></span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a><span class="at">        </span><span class="fu">name</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="fu">matching</span><span class="kw">:</span><span class="at"> name</span><span class="kw">,</span><span class="at"> </span><span class="fu">ignore_case</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="kw">}</span></span>
+<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a><span class="at">  </span><span class="fu">registries</span><span class="kw">:</span></span>
+<span id="cb2-14"><a href="#cb2-14" tabindex="-1"></a><span class="at">    </span><span class="fu">label</span><span class="kw">:</span><span class="at"> Registries</span></span>
+<span id="cb2-15"><a href="#cb2-15" tabindex="-1"></a><span class="at">    </span><span class="fu">source</span><span class="kw">:</span></span>
+<span id="cb2-16"><a href="#cb2-16" tabindex="-1"></a><span class="at">      </span><span class="fu">url</span><span class="kw">:</span><span class="at"> catalogue/registries/</span></span>
+<span id="cb2-17"><a href="#cb2-17" tabindex="-1"></a><span class="at">    </span><span class="fu">tables</span><span class="kw">:</span></span>
+<span id="cb2-18"><a href="#cb2-18" tabindex="-1"></a><span class="at">      </span><span class="fu">contacts</span><span class="kw">:</span></span>
+<span id="cb2-19"><a href="#cb2-19" tabindex="-1"></a><span class="at">        </span><span class="fu">email</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="fu">matching</span><span class="kw">:</span><span class="at"> exact</span><span class="kw">,</span><span class="at"> </span><span class="fu">ignore_case</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="kw">}</span></span>
+<span id="cb2-20"><a href="#cb2-20" tabindex="-1"></a><span class="at">        </span><span class="fu">name</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="fu">matching</span><span class="kw">:</span><span class="at"> name</span><span class="kw">,</span><span class="at"> </span><span class="fu">ignore_case</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="kw">}</span></span></code></pre></div>
+</div>
+</div>
+<div id="mapping-configuration-schema" class="section level2">
+<h2>Mapping configuration schema</h2>
+<p><code>mapping-1.0.0.yaml</code> defines the
+<code>form.references/mapping-schema/1</code> dialect.</p>
+<p>Use <code>mapping_schema()</code> to inspect it and
+<code>read_mapping_configuration()</code> to read a mapping.</p>
+<p>The reader validates structure, resolves lookup defaults and checks
+duplicate alternative selections.</p>
+<p>It does not retrieve catalogue data, load reference configurations or
+open correspondence CSVs.</p>
+<div id="required-structure-1" class="section level3">
+<h3>Required structure</h3>
+<ul>
+<li><code>schema_version</code> must be the string
+<code>&quot;1.0.0&quot;</code>.</li>
+<li><code>catalogues</code> requires both <code>source</code> and
+<code>target</code>, each with <code>configuration</code> and
+<code>catalogue</code> names.</li>
+<li><code>mappings</code> contains at least one target table ID.</li>
+<li>Each target declares one correspondence object or a nonempty list of
+alternatives.</li>
+<li>Every correspondence requires <code>source.table</code>.</li>
+</ul>
+<p>The schema’s additional building blocks describe those
+alternatives:</p>
+<ul>
+<li><code>one_of</code> requires exactly one structural
+alternative.</li>
+<li><code>sequence</code> describes an unnamed list whose entries are
+checked through <code>items</code>.</li>
+<li><code>mutually_exclusive</code> forbids fields together; dotted
+paths address nested properties.</li>
+</ul>
+</div>
+<div id="select-the-two-catalogues" class="section level3">
+<h3>Select the two catalogues</h3>
+<ul>
+<li><code>configuration</code> names a reference configuration supplied
+by the caller.</li>
+<li><code>catalogue</code> selects an entry in that configuration’s
+<code>catalogues</code> mapping.</li>
+</ul>
+<p>These are names, not filesystem paths. Catalogue URLs, credentials
+and lookup settings stay in their configurations.</p>
+</div>
+<div id="declare-mappings-by-target-table" class="section level3">
+<h3>Declare mappings by target table</h3>
+<p>Start from the required target reference, then supply the input value
+with its source identity.</p>
+<ul>
+<li>Each key under <code>mappings</code> is a <strong>target catalogue
+table ID</strong>.</li>
+<li><code>source.table</code> identifies the source table supplying
+values for that target.</li>
+<li>Translation still runs <strong>from source to target</strong>.</li>
+<li>The same source table may appear in mappings for different target
+tables.</li>
+</ul>
+</div>
+<div id="choose-an-alternative" class="section level3">
+<h3>Choose an alternative</h3>
+<ul>
+<li>Use one object when a target has a single source mapping.</li>
+<li>Use a list when a target accepts several source mappings.</li>
+<li>Select one alternative using the source table, effective lookups and
+returned property.</li>
+</ul>
+<p><strong>Alternatives are not fallbacks or a transformation
+chain.</strong> Never select the first one or retry after a failed
+match.</p>
+</div>
+<div id="lookup-defaults" class="section level3">
+<h3>Lookup defaults</h3>
+<p>Each entry can override the catalogue defaults:</p>
+<table>
+<colgroup>
+<col width="20%" />
+<col width="36%" />
+<col width="43%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>Default</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>source.lookup</code></td>
+<td><code>catalogues.source.lookup</code></td>
+<td>Identify the source input column.</td>
+</tr>
+<tr class="even">
+<td><code>lookup</code></td>
+<td><code>catalogues.target.lookup</code></td>
+<td>Select the target lookup column.</td>
+</tr>
+<tr class="odd">
+<td><code>property</code></td>
+<td>The effective target <code>lookup</code></td>
+<td>Select the target column to return.</td>
+</tr>
+</tbody>
+</table>
+<p>Both effective lookups must be declared, either in the entry or
+through the catalogue defaults.</p>
+<p>Two rules determine where the correspondence comes from:</p>
+<ul>
+<li><code>source.property</code> and <code>file</code> are optional and
+mutually exclusive; there is no <code>mode</code> property.</li>
+<li>When the source property equals its lookup, omit
+<code>source.property</code> and use the input unchanged.</li>
+</ul>
+<p>That shortcut performs no source lookup and does not resolve source
+aliases.</p>
+</div>
+<div id="survey-mapping-configuration" class="section level3">
+<h3>Survey mapping configuration</h3>
+<p>The station entry uses a CSV; the observer entries show
+source-property and unchanged-input correspondences.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">schema_version</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;1.0.0&quot;</span></span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="fu">catalogues</span><span class="kw">:</span></span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="at">  </span><span class="fu">source</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="fu">configuration</span><span class="kw">:</span><span class="at"> source</span><span class="kw">,</span><span class="at"> </span><span class="fu">catalogue</span><span class="kw">:</span><span class="at"> code_lists</span><span class="kw">,</span><span class="at"> </span><span class="fu">lookup</span><span class="kw">:</span><span class="at"> id</span><span class="kw">}</span></span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="at">  </span><span class="fu">target</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="fu">configuration</span><span class="kw">:</span><span class="at"> target</span><span class="kw">,</span><span class="at"> </span><span class="fu">catalogue</span><span class="kw">:</span><span class="at"> code_lists</span><span class="kw">,</span><span class="at"> </span><span class="fu">lookup</span><span class="kw">:</span><span class="at"> code</span><span class="kw">}</span></span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="fu">mappings</span><span class="kw">:</span></span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="at">  </span><span class="fu">stations</span><span class="kw">:</span></span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="at">    </span><span class="fu">source</span><span class="kw">:</span></span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="at">      </span><span class="fu">table</span><span class="kw">:</span><span class="at"> stations</span></span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a><span class="at">    </span><span class="fu">file</span><span class="kw">:</span><span class="at"> correspondences/stations.csv</span></span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a><span class="at">  </span><span class="fu">observers</span><span class="kw">:</span></span>
+<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">source</span><span class="kw">:</span></span>
+<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a><span class="at">        </span><span class="fu">table</span><span class="kw">:</span><span class="at"> observers</span></span>
+<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a><span class="at">        </span><span class="fu">property</span><span class="kw">:</span><span class="at"> name</span></span>
+<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a><span class="at">      </span><span class="fu">lookup</span><span class="kw">:</span><span class="at"> name</span></span>
+<span id="cb3-15"><a href="#cb3-15" tabindex="-1"></a><span class="at">      </span><span class="fu">property</span><span class="kw">:</span><span class="at"> code</span></span>
+<span id="cb3-16"><a href="#cb3-16" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">source</span><span class="kw">:</span></span>
+<span id="cb3-17"><a href="#cb3-17" tabindex="-1"></a><span class="at">        </span><span class="fu">table</span><span class="kw">:</span><span class="at"> observers</span></span>
+<span id="cb3-18"><a href="#cb3-18" tabindex="-1"></a><span class="at">        </span><span class="fu">lookup</span><span class="kw">:</span><span class="at"> name</span></span>
+<span id="cb3-19"><a href="#cb3-19" tabindex="-1"></a><span class="at">      </span><span class="fu">lookup</span><span class="kw">:</span><span class="at"> name</span></span>
+<span id="cb3-20"><a href="#cb3-20" tabindex="-1"></a><span class="at">      </span><span class="fu">property</span><span class="kw">:</span><span class="at"> code</span></span></code></pre></div>
+</div>
+<div id="correspondence-files" class="section level3">
+<h3>Correspondence files</h3>
+<ul>
+<li><code>file</code> selects a local CSV with exactly two columns:
+<code>source_value</code> and <code>target_value</code>.</li>
+<li>Relative paths resolve from the directory containing
+<code>mapping.yaml</code>.</li>
+<li>Both columns are read as text, preserving leading zeros and literal
+values.</li>
+<li>Empty or missing values in either column are invalid correspondence
+data.</li>
+<li>File existence and CSV contents are checked during preparation,
+separately from YAML structure.</li>
+</ul>
+<p>The survey correspondence file deliberately includes repeated,
+conflicting and unmatched values.</p>
+<pre class="csv"><code>source_value,target_value
+station-north,001
+station-north,001
+station-south,002
+station-legacy,OLD-STATION
+station-conflict,001
+station-conflict,002
+station-absent,999</code></pre>
+<p>See <a href="mapping.html">Catalogue mapping</a> for matching order,
+resolution outcomes and provenance.</p>
+</div>
+</div>
+<div id="example-downloads" class="section level2">
+<h2>Example downloads</h2>
+<p>Every file below is included in the complete archive and in the
+installed package.</p>
+<div id="survey-configurations" class="section level3">
+<h3>Survey configurations</h3>
+<p>Directory: <code>examples/survey/</code>.</p>
+<table>
+<colgroup>
+<col width="29%" />
+<col width="70%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">File</th>
+<th align="left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>README.md</code></td>
+<td align="left">Directory layout and usage notes.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>form-empty.xlsx</code></td>
+<td align="left">Empty survey form.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>form.xlsx</code></td>
+<td align="left">Populated survey form.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>form.yaml</code></td>
+<td align="left">Survey form model.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>mapping.yaml</code></td>
+<td align="left">Station and observer correspondences between the
+catalogues.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>references-source.yaml</code></td>
+<td align="left">Source code lists using technical identifiers.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>references.yaml</code></td>
+<td align="left">Target code lists and the survey contact registry.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="mapping-correspondence-csv" class="section level3">
+<h3>Mapping correspondence CSV</h3>
+<p>Directory: <code>examples/survey/correspondences/</code>.</p>
+<table>
+<thead>
+<tr class="header">
+<th align="left">File</th>
+<th align="left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>stations.csv</code></td>
+<td align="left">Explicit source station IDs and target station
+codes.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="source-code-lists" class="section level3">
+<h3>Source code lists</h3>
+<p>Directory:
+<code>examples/survey/catalogue-source/code_lists/</code>.</p>
+<p>These records use technical identifiers; observer names allow rebound
+to the target name lookup.</p>
+<table>
+<colgroup>
+<col width="30%" />
+<col width="70%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">File</th>
+<th align="left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>catalogue.csv</code></td>
+<td align="left">Table IDs, paths, versions, source dates and
+checksums.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>catalogue.yaml</code></td>
+<td align="left">Catalogue publication metadata and checksum.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>catalogue_aliases.csv</code></td>
+<td align="left">Aliases attached to individual catalogue lookups.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>observers.csv</code></td>
+<td align="left">Observer reference records.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>stations.csv</code></td>
+<td align="left">Station reference records.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="target-code-lists" class="section level3">
+<h3>Target code lists</h3>
+<p>Directory: <code>examples/survey/catalogue/code_lists/</code>.</p>
+<p>These tables contain the station and observer codes expected by the
+survey form model.</p>
+<table>
+<colgroup>
+<col width="30%" />
+<col width="70%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">File</th>
+<th align="left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>catalogue.csv</code></td>
+<td align="left">Table IDs, paths, versions, source dates and
+checksums.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>catalogue.yaml</code></td>
+<td align="left">Catalogue publication metadata and checksum.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>catalogue_aliases.csv</code></td>
+<td align="left">Aliases attached to individual catalogue lookups.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>observers.csv</code></td>
+<td align="left">Observer reference records.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>stations.csv</code></td>
+<td align="left">Station reference records.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="contact-registry" class="section level3">
+<h3>Contact registry</h3>
+<p>Directory: <code>examples/survey/catalogue/registries/</code>.</p>
+<table>
+<colgroup>
+<col width="30%" />
+<col width="70%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">File</th>
+<th align="left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>catalogue.csv</code></td>
+<td align="left">Table IDs, paths, versions, source dates and
+checksums.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>catalogue.yaml</code></td>
+<td align="left">Catalogue publication metadata and checksum.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>catalogue_aliases.csv</code></td>
+<td align="left">Aliases attached to individual catalogue lookups.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>contacts.csv</code></td>
+<td align="left">Contact registry records.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="private-source-template-and-overview" class="section level3">
+<h3>Private source template and overview</h3>
+<p>Directory: <code>examples/</code>.</p>
+<p>The private-source template needs your catalogue URLs and user name
+before use.</p>
+<table>
+<colgroup>
+<col width="37%" />
+<col width="62%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">File</th>
+<th align="left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>README.md</code></td>
+<td align="left">Directory layout and usage notes.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>references.private.example.yaml</code></td>
+<td align="left">Public code lists and a private HTTPS registry
+template.</td>
+</tr>
+</tbody>
+</table>
+<p>See <a href="form.model.html">Getting started</a> to load the survey
+form model.</p>
+</div>
+</div>
+<div id="use-the-published-catalogues" class="section level2">
+<h2>Use the published catalogues</h2>
+<p>The same catalogue files can be retrieved directly from the
+website.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="co"># Load the catalogue retrieval functions.</span></span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="fu">library</span>(form.model)</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="co"># Choose a temporary cache for these downloads.</span></span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>resources_cache_directory <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="st">&quot;survey-resources-&quot;</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="co"># Configure the published target code lists.</span></span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a>reference_source_configuration <span class="ot">&lt;-</span> <span class="fu">reference_source</span>(</span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a>  <span class="st">&quot;https://ultreia-io.github.io/form.model/examples/survey/catalogue/code_lists/&quot;</span>, resources_cache_directory)</span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a><span class="co"># Retrieve the station and observer tables, verifying their checksums.</span></span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a>reference_values <span class="ot">&lt;-</span> <span class="fu">get_reference_tables</span>(<span class="fu">c</span>(<span class="st">&quot;observers&quot;</span>, <span class="st">&quot;stations&quot;</span>), reference_source_configuration)</span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a><span class="co"># Configure the published contact registry.</span></span>
+<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a>reference_registry_source <span class="ot">&lt;-</span> <span class="fu">reference_source</span>(</span>
+<span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a>  <span class="st">&quot;https://ultreia-io.github.io/form.model/examples/survey/catalogue/registries/&quot;</span>, resources_cache_directory)</span>
+<span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a><span class="co"># Retrieve and verify the contact table.</span></span>
+<span id="cb5-14"><a href="#cb5-14" tabindex="-1"></a>reference_registry_tables <span class="ot">&lt;-</span> <span class="fu">get_reference_tables</span>(<span class="st">&quot;contacts&quot;</span>, reference_registry_source)</span>
+<span id="cb5-15"><a href="#cb5-15" tabindex="-1"></a><span class="co"># Remove the temporary files created by this example.</span></span>
+<span id="cb5-16"><a href="#cb5-16" tabindex="-1"></a><span class="fu">unlink</span>(resources_cache_directory, <span class="at">recursive =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

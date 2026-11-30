@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Catalogue mapping contract</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Catalogue mapping contract</h1>
+
+
+
+<div id="scope" class="section level2">
+<h2>Scope</h2>
+<p>A mapping declares correspondences between two independently
+configured reference catalogues.</p>
+<p>Catalogue definitions and lookup behaviour remain in the existing
+reference configurations.</p>
+</div>
+<div id="one-survey-two-catalogues" class="section level2">
+<h2>One survey, two catalogues</h2>
+<p>The survey model already expects station codes such as
+<code>001</code> and observer codes such as <code>ALICE</code>.</p>
+<p>A second catalogue represents the same stations and observers using
+technical IDs.</p>
+<p>The model stays unchanged: the mapping supplies the reference codes
+it already expects.</p>
+<p>All example files live together under <code>examples/survey/</code>
+in the installed package.</p>
+<p>Download the complete example from <a href="resources.html#example-downloads">Package resources</a>.</p>
+<div id="load-the-catalogues-once" class="section level3">
+<h3>Load the catalogues once</h3>
+<p>Both catalogues are bundled with the package; this example requires
+no network access.</p>
+<p>Cache paths are omitted, so each source receives a temporary cache
+for this R session.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="co"># Load the reference catalogue and mapping functions.</span></span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">library</span>(form.model)</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="co"># Locate the survey files bundled with the installed package.</span></span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>resources_directory <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">&quot;examples&quot;</span>, <span class="st">&quot;survey&quot;</span>, <span class="at">package =</span> <span class="st">&quot;form.model&quot;</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a><span class="co"># Read the source catalogue configuration, which uses technical IDs.</span></span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a>source_references_configuration <span class="ot">&lt;-</span> <span class="fu">read_reference_configuration</span>(</span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a>  <span class="fu">file.path</span>(resources_directory, <span class="st">&quot;references-source.yaml&quot;</span>))</span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a><span class="co"># Read the target configuration, which supplies the survey model&#39;s codes.</span></span>
+<span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a>target_references_configuration <span class="ot">&lt;-</span> <span class="fu">read_reference_configuration</span>(</span>
+<span id="cb1-10"><a href="#cb1-10" tabindex="-1"></a>  <span class="fu">file.path</span>(resources_directory, <span class="st">&quot;references.yaml&quot;</span>))</span>
+<span id="cb1-11"><a href="#cb1-11" tabindex="-1"></a><span class="co"># Bind both configurations to the names used in mapping.yaml.</span></span>
+<span id="cb1-12"><a href="#cb1-12" tabindex="-1"></a>references_configurations <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb1-13"><a href="#cb1-13" tabindex="-1"></a>  <span class="at">source =</span> source_references_configuration,</span>
+<span id="cb1-14"><a href="#cb1-14" tabindex="-1"></a>  <span class="at">target =</span> target_references_configuration)</span>
+<span id="cb1-15"><a href="#cb1-15" tabindex="-1"></a><span class="co"># Load the source station and observer tables into a temporary cache.</span></span>
+<span id="cb1-16"><a href="#cb1-16" tabindex="-1"></a>source_tables <span class="ot">&lt;-</span> <span class="fu">get_reference_tables</span>(</span>
+<span id="cb1-17"><a href="#cb1-17" tabindex="-1"></a>  <span class="fu">c</span>(<span class="st">&quot;stations&quot;</span>, <span class="st">&quot;observers&quot;</span>), source_references_configuration<span class="sc">$</span>catalogues<span class="sc">$</span>code_lists<span class="sc">$</span>source)</span>
+<span id="cb1-18"><a href="#cb1-18" tabindex="-1"></a><span class="co"># Load the target station and observer tables into a separate temporary cache.</span></span>
+<span id="cb1-19"><a href="#cb1-19" tabindex="-1"></a>target_tables <span class="ot">&lt;-</span> <span class="fu">get_reference_tables</span>(</span>
+<span id="cb1-20"><a href="#cb1-20" tabindex="-1"></a>  <span class="fu">c</span>(<span class="st">&quot;stations&quot;</span>, <span class="st">&quot;observers&quot;</span>), target_references_configuration<span class="sc">$</span>catalogues<span class="sc">$</span>code_lists<span class="sc">$</span>source)</span></code></pre></div>
+<p>The two station tables describe the same sites with different
+identifiers.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="co"># Display the source stations and their technical IDs.</span></span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(source_tables<span class="sc">$</span>data<span class="sc">$</span>stations, <span class="at">caption =</span> <span class="st">&quot;Source stations&quot;</span>)</span></code></pre></div>
+<table>
+<caption>Source stations</caption>
+<thead>
+<tr class="header">
+<th align="left">id</th>
+<th align="left">name</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">station-north</td>
+<td align="left">North station</td>
+</tr>
+<tr class="even">
+<td align="left">station-south</td>
+<td align="left">South station</td>
+</tr>
+<tr class="odd">
+<td align="left">station-legacy</td>
+<td align="left">North station (former identifier)</td>
+</tr>
+<tr class="even">
+<td align="left">station-unmapped</td>
+<td align="left">East station</td>
+</tr>
+<tr class="odd">
+<td align="left">station-conflict</td>
+<td align="left">Station awaiting identification</td>
+</tr>
+<tr class="even">
+<td align="left">station-absent</td>
+<td align="left">Retired station</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="co"># Display the corresponding target stations and their survey codes.</span></span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(target_tables<span class="sc">$</span>data<span class="sc">$</span>stations, <span class="at">caption =</span> <span class="st">&quot;Target stations&quot;</span>)</span></code></pre></div>
+<table>
+<caption>Target stations</caption>
+<thead>
+<tr class="header">
+<th align="left">code</th>
+<th align="left">name</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">001</td>
+<td align="left">North station</td>
+</tr>
+<tr class="even">
+<td align="left">002</td>
+<td align="left">South station</td>
+</tr>
+<tr class="odd">
+<td align="left">ST01</td>
+<td align="left">Survey station one</td>
+</tr>
+<tr class="even">
+<td align="left">ST02</td>
+<td align="left">Survey station two</td>
+</tr>
+</tbody>
+</table>
+<p>The observer tables share names rather than technical IDs.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="co"># Display the source observers, including the deliberate data issues.</span></span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(source_tables<span class="sc">$</span>data<span class="sc">$</span>observers, <span class="at">caption =</span> <span class="st">&quot;Source observers&quot;</span>)</span></code></pre></div>
+<table>
+<caption>Source observers</caption>
+<thead>
+<tr class="header">
+<th align="left">id</th>
+<th align="left">name</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">person-alice</td>
+<td align="left">Example Alice</td>
+</tr>
+<tr class="even">
+<td align="left">person-bob</td>
+<td align="left">Bob Example</td>
+</tr>
+<tr class="odd">
+<td align="left">person-unlisted</td>
+<td align="left">Casey Newcomer</td>
+</tr>
+<tr class="even">
+<td align="left">person-no-name</td>
+<td align="left"></td>
+</tr>
+<tr class="odd">
+<td align="left">person-duplicate</td>
+<td align="left">Survey Observer One</td>
+</tr>
+<tr class="even">
+<td align="left">person-duplicate</td>
+<td align="left">Survey Observer Two</td>
+</tr>
+<tr class="odd">
+<td align="left">person-alice-formatted</td>
+<td align="left">Example, Alice</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="co"># Display the target observer names and codes used by the survey model.</span></span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(target_tables<span class="sc">$</span>data<span class="sc">$</span>observers, <span class="at">caption =</span> <span class="st">&quot;Target observers&quot;</span>)</span></code></pre></div>
+<table>
+<caption>Target observers</caption>
+<thead>
+<tr class="header">
+<th align="left">code</th>
+<th align="left">name</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">ALICE</td>
+<td align="left">Alice Example</td>
+</tr>
+<tr class="even">
+<td align="left">BOB</td>
+<td align="left">Bob Example</td>
+</tr>
+<tr class="odd">
+<td align="left">observer-1</td>
+<td align="left">Survey Observer One</td>
+</tr>
+<tr class="even">
+<td align="left">observer-2</td>
+<td align="left">Survey Observer Two</td>
+</tr>
+</tbody>
+</table>
+<p>Missing names, duplicate IDs and unmatched entries are deliberate
+examples of unresolved source data.</p>
+</div>
+<div id="read-and-prepare-the-mapping" class="section level3">
+<h3>Read and prepare the mapping</h3>
+<p>The <a href="resources.html#survey-mapping-configuration">resource
+article</a> presents the mapping used below.</p>
+<p>The station mapping uses a CSV; the observer rebound reads the source
+record’s <code>name</code> property.</p>
+<p>The second observer alternative accepts a supplied name directly,
+without looking up a source record.</p>
+<p>The CSV includes duplicate and conflicting pairs so their different
+outcomes can be demonstrated.</p>
+<p>Preparation reuses the verified caches populated above and builds the
+required indexes.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="co"># Read the mapping declarations and resolve their lookup defaults and file paths.</span></span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>mapping_configuration <span class="ot">&lt;-</span> <span class="fu">read_mapping_configuration</span>(<span class="fu">file.path</span>(resources_directory, <span class="st">&quot;mapping.yaml&quot;</span>))</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="co"># Prepare lookup indexes and correspondences using the cached catalogue data.</span></span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>mapping_references <span class="ot">&lt;-</span> <span class="fu">prepare_mapping_references</span>(mapping_configuration, references_configurations, <span class="at">offline =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<p>Each statement below displays the source value, target value,
+resolution status and stage.</p>
+</div>
+</div>
+<div id="successful-correspondences" class="section level2">
+<h2>Successful correspondences</h2>
+<div id="direct-through-a-csv" class="section level3">
+<h3>DIRECT through a CSV</h3>
+<p><code>station-north</code> maps to target code <code>001</code>; the
+leading zeros are preserved because codes remain text.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="co"># Resolve the station through the CSV and display the four summary columns.</span></span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="fu">map_reference_values</span>(mapping_references, <span class="st">&quot;stations&quot;</span>, <span class="st">&quot;station-north&quot;</span>)[, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>]</span></code></pre></div>
+<pre><code>##    source_value target_value   status  stage
+## 1 station-north          001 resolved target</code></pre>
+</div>
+<div id="rebound-through-a-source-property" class="section level3">
+<h3>REBOUND through a source property</h3>
+<p><code>person-alice</code> finds a source observer and reads
+<code>Example Alice</code>.</p>
+<p>The target name lookup normalizes the word order to match
+<code>Alice Example</code> and returns code <code>ALICE</code>.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="co"># Find the source observer by ID, then match its name in the target catalogue.</span></span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a><span class="fu">map_reference_values</span>(mapping_references, <span class="st">&quot;observers&quot;</span>, <span class="st">&quot;person-alice&quot;</span>, <span class="at">source_lookup =</span> <span class="st">&quot;id&quot;</span>)[, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>]</span></code></pre></div>
+<pre><code>##   source_value target_value   status  stage
+## 1 person-alice        ALICE resolved target</code></pre>
+</div>
+<div id="direct-with-unchanged-input" class="section level3">
+<h3>DIRECT with unchanged input</h3>
+<p>Supplying <code>Alice Example</code> directly needs only the target
+name lookup; no source record is read.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="co"># Send the supplied name directly to the target observer lookup.</span></span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a><span class="fu">map_reference_values</span>(mapping_references, <span class="st">&quot;observers&quot;</span>, <span class="st">&quot;Alice Example&quot;</span>, <span class="at">source_lookup =</span> <span class="st">&quot;name&quot;</span>)[, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>]</span></code></pre></div>
+<pre><code>##    source_value target_value   status  stage
+## 1 Alice Example        ALICE resolved target</code></pre>
+</div>
+</div>
+<div id="catalogue-aliases-and-matching" class="section level2">
+<h2>Catalogue aliases and matching</h2>
+<div id="a-source-alias-applies-during-rebound" class="section level3">
+<h3>A source alias applies during rebound</h3>
+<p>The source ID alias <code>former-alice</code> resolves to
+<code>person-alice</code> before the name is read.</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="co"># Resolve the former source ID through its catalogue alias before reading the name.</span></span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a><span class="fu">map_reference_values</span>(mapping_references, <span class="st">&quot;observers&quot;</span>, <span class="st">&quot;former-alice&quot;</span>, <span class="at">source_lookup =</span> <span class="st">&quot;id&quot;</span>)[, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>]</span></code></pre></div>
+<pre><code>##   source_value target_value   status  stage
+## 1 former-alice        ALICE resolved target</code></pre>
+</div>
+<div id="a-target-alias-applies-after-a-csv-correspondence" class="section level3">
+<h3>A target alias applies after a CSV correspondence</h3>
+<p><code>station-legacy</code> maps to <code>OLD-STATION</code>; the
+target catalogue alias then resolves it to <code>001</code>.</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a><span class="co"># Translate the CSV value OLD-STATION through the target catalogue&#39;s code alias.</span></span>
+<span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a><span class="fu">map_reference_values</span>(mapping_references, <span class="st">&quot;stations&quot;</span>, <span class="st">&quot;station-legacy&quot;</span>)[, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>]</span></code></pre></div>
+<pre><code>##     source_value target_value   status  stage
+## 1 station-legacy          001 resolved target</code></pre>
+</div>
+<div id="csv-matching-does-not-apply-source-aliases-or-case-folding" class="section level3">
+<h3>CSV matching does not apply source aliases or case folding</h3>
+<p><code>former-north</code> is a source alias, but only exact CSV keys
+are accepted here.</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a><span class="co"># Show that a source alias and an uppercase variant are not exact CSV keys.</span></span>
+<span id="cb17-2"><a href="#cb17-2" tabindex="-1"></a><span class="fu">map_reference_values</span>(mapping_references, <span class="st">&quot;stations&quot;</span>, <span class="fu">c</span>(<span class="st">&quot;former-north&quot;</span>, <span class="st">&quot;STATION-NORTH&quot;</span>))[, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>]</span></code></pre></div>
+<pre><code>##    source_value target_value   status          stage
+## 1  former-north         &lt;NA&gt; no_match correspondence
+## 2 STATION-NORTH         &lt;NA&gt; no_match correspondence</code></pre>
+</div>
+<div id="unchanged-input-does-not-apply-source-aliases" class="section level3">
+<h3>Unchanged input does not apply source aliases</h3>
+<p><code>A. Example</code> is an alias in the source catalogue only;
+sending it directly to the target produces <code>no_match</code>.</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" tabindex="-1"></a><span class="co"># Show that an alias belonging only to the source is unknown to the target lookup.</span></span>
+<span id="cb19-2"><a href="#cb19-2" tabindex="-1"></a><span class="fu">map_reference_values</span>(mapping_references, <span class="st">&quot;observers&quot;</span>, <span class="st">&quot;A. Example&quot;</span>, <span class="at">source_lookup =</span> <span class="st">&quot;name&quot;</span>)[, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>]</span></code></pre></div>
+<pre><code>##   source_value target_value   status  stage
+## 1   A. Example         &lt;NA&gt; no_match target</code></pre>
+</div>
+<div id="catalogue-lookups-retain-their-configured-case-handling" class="section level3">
+<h3>Catalogue lookups retain their configured case handling</h3>
+<p>The source ID lookup ignores case, so <code>PERSON-BOB</code>
+resolves to observer <code>BOB</code>.</p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" tabindex="-1"></a><span class="co"># Resolve the uppercase ID using the source lookup&#39;s ignore_case setting.</span></span>
+<span id="cb21-2"><a href="#cb21-2" tabindex="-1"></a><span class="fu">map_reference_values</span>(mapping_references, <span class="st">&quot;observers&quot;</span>, <span class="st">&quot;PERSON-BOB&quot;</span>, <span class="at">source_lookup =</span> <span class="st">&quot;id&quot;</span>)[, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>]</span></code></pre></div>
+<pre><code>##   source_value target_value   status  stage
+## 1   PERSON-BOB          BOB resolved target</code></pre>
+</div>
+<div id="normalized-names-work-after-rebound" class="section level3">
+<h3>Normalized names work after rebound</h3>
+<p><code>person-alice-formatted</code> supplies
+<code>Example, Alice</code>; the target normalizes this to match
+<code>Alice Example</code>.</p>
+<div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" tabindex="-1"></a><span class="co"># Match the source name Example, Alice after normalizing punctuation and word order.</span></span>
+<span id="cb23-2"><a href="#cb23-2" tabindex="-1"></a><span class="fu">map_reference_values</span>(mapping_references, <span class="st">&quot;observers&quot;</span>, <span class="st">&quot;person-alice-formatted&quot;</span>, <span class="at">source_lookup =</span> <span class="st">&quot;id&quot;</span>)[, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>]</span></code></pre></div>
+<pre><code>##             source_value target_value   status  stage
+## 1 person-alice-formatted        ALICE resolved target</code></pre>
+</div>
+<div id="name-normalization-is-not-fuzzy-matching" class="section level3">
+<h3>Name normalization is not fuzzy matching</h3>
+<p>Word order and punctuation normalize, but a misspelling such as
+<code>Alic Example</code> remains unmatched.</p>
+<div class="sourceCode" id="cb25"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" tabindex="-1"></a><span class="co"># Compare a normalized match with a misspelling that remains unresolved.</span></span>
+<span id="cb25-2"><a href="#cb25-2" tabindex="-1"></a><span class="fu">map_reference_values</span>(mapping_references, <span class="st">&quot;observers&quot;</span>, <span class="fu">c</span>(<span class="st">&quot;Example, Alice&quot;</span>, <span class="st">&quot;Alic Example&quot;</span>), <span class="at">source_lookup =</span> <span class="st">&quot;name&quot;</span>)[, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>]</span></code></pre></div>
+<pre><code>##     source_value target_value   status  stage
+## 1 Example, Alice        ALICE resolved target
+## 2   Alic Example         &lt;NA&gt; no_match target</code></pre>
+</div>
+</div>
+<div id="unresolved-inputs" class="section level2">
+<h2>Unresolved inputs</h2>
+<div id="missing-input" class="section level3">
+<h3>Missing input</h3>
+<p><code>NULL</code>, <code>NA</code> and empty text produce
+<code>missing_input</code> before either catalogue is queried.</p>
+<div class="sourceCode" id="cb27"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" tabindex="-1"></a><span class="co"># Show the missing_input result for each supported representation of absent input.</span></span>
+<span id="cb27-2"><a href="#cb27-2" tabindex="-1"></a><span class="fu">map_reference_values</span>(mapping_references, <span class="st">&quot;stations&quot;</span>, <span class="fu">list</span>(<span class="cn">NULL</span>, <span class="cn">NA_character_</span>, <span class="st">&quot;&quot;</span>))[, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>]</span></code></pre></div>
+<pre><code>##   source_value target_value        status stage
+## 1         &lt;NA&gt;         &lt;NA&gt; missing_input input
+## 2         &lt;NA&gt;         &lt;NA&gt; missing_input input
+## 3                      &lt;NA&gt; missing_input input</code></pre>
+</div>
+<div id="missing-source-record" class="section level3">
+<h3>Missing source record</h3>
+<p><code>person-absent</code> has no source observer record, so rebound
+stops with <code>missing_source_record</code>.</p>
+<div class="sourceCode" id="cb29"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" tabindex="-1"></a><span class="co"># Report a missing source record without attempting a target lookup.</span></span>
+<span id="cb29-2"><a href="#cb29-2" tabindex="-1"></a><span class="fu">map_reference_values</span>(mapping_references, <span class="st">&quot;observers&quot;</span>, <span class="st">&quot;person-absent&quot;</span>, <span class="at">source_lookup =</span> <span class="st">&quot;id&quot;</span>)[, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>]</span></code></pre></div>
+<pre><code>##    source_value target_value                status  stage
+## 1 person-absent         &lt;NA&gt; missing_source_record source</code></pre>
+</div>
+<div id="missing-source-property" class="section level3">
+<h3>Missing source property</h3>
+<p><code>person-no-name</code> exists but has no name to submit to the
+target, producing <code>missing_property</code>.</p>
+<div class="sourceCode" id="cb31"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" tabindex="-1"></a><span class="co"># Report that the source observer exists but its required name is empty.</span></span>
+<span id="cb31-2"><a href="#cb31-2" tabindex="-1"></a><span class="fu">map_reference_values</span>(mapping_references, <span class="st">&quot;observers&quot;</span>, <span class="st">&quot;person-no-name&quot;</span>, <span class="at">source_lookup =</span> <span class="st">&quot;id&quot;</span>)[, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>]</span></code></pre></div>
+<pre><code>##     source_value target_value           status  stage
+## 1 person-no-name         &lt;NA&gt; missing_property source</code></pre>
+</div>
+<div id="no-csv-correspondence" class="section level3">
+<h3>No CSV correspondence</h3>
+<p><code>station-unmapped</code> exists in the source catalogue but has
+no CSV correspondence.</p>
+<div class="sourceCode" id="cb33"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" tabindex="-1"></a><span class="co"># Report that the supplied station ID has no entry in the correspondence CSV.</span></span>
+<span id="cb33-2"><a href="#cb33-2" tabindex="-1"></a><span class="fu">map_reference_values</span>(mapping_references, <span class="st">&quot;stations&quot;</span>, <span class="st">&quot;station-unmapped&quot;</span>)[, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>]</span></code></pre></div>
+<pre><code>##       source_value target_value   status          stage
+## 1 station-unmapped         &lt;NA&gt; no_match correspondence</code></pre>
+</div>
+<div id="no-automatic-fallback-to-the-input" class="section level3">
+<h3>No automatic fallback to the input</h3>
+<p>Although <code>001</code> is a valid target code, it has no source
+key in this CSV and remains unresolved.</p>
+<div class="sourceCode" id="cb35"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" tabindex="-1"></a><span class="co"># Show that an absent CSV key does not fall back to a direct target code lookup.</span></span>
+<span id="cb35-2"><a href="#cb35-2" tabindex="-1"></a><span class="fu">map_reference_values</span>(mapping_references, <span class="st">&quot;stations&quot;</span>, <span class="st">&quot;001&quot;</span>)[, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>]</span></code></pre></div>
+<pre><code>##   source_value target_value   status          stage
+## 1          001         &lt;NA&gt; no_match correspondence</code></pre>
+</div>
+<div id="no-target-match-after-a-csv-correspondence" class="section level3">
+<h3>No target match after a CSV correspondence</h3>
+<p><code>station-absent</code> has a correspondence to <code>999</code>,
+but that code is absent from the target catalogue.</p>
+<div class="sourceCode" id="cb37"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" tabindex="-1"></a><span class="co"># Report that the CSV&#39;s target value 999 is absent from the target catalogue.</span></span>
+<span id="cb37-2"><a href="#cb37-2" tabindex="-1"></a><span class="fu">map_reference_values</span>(mapping_references, <span class="st">&quot;stations&quot;</span>, <span class="st">&quot;station-absent&quot;</span>)[, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>]</span></code></pre></div>
+<pre><code>##     source_value target_value   status  stage
+## 1 station-absent         &lt;NA&gt; no_match target</code></pre>
+</div>
+<div id="no-target-match-after-rebound" class="section level3">
+<h3>No target match after rebound</h3>
+<p><code>person-unlisted</code> supplies <code>Casey Newcomer</code>,
+who has no target observer record.</p>
+<div class="sourceCode" id="cb39"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" tabindex="-1"></a><span class="co"># Report that the source observer&#39;s name has no target match.</span></span>
+<span id="cb39-2"><a href="#cb39-2" tabindex="-1"></a><span class="fu">map_reference_values</span>(mapping_references, <span class="st">&quot;observers&quot;</span>, <span class="st">&quot;person-unlisted&quot;</span>, <span class="at">source_lookup =</span> <span class="st">&quot;id&quot;</span>)[, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>]</span></code></pre></div>
+<pre><code>##      source_value target_value   status  stage
+## 1 person-unlisted         &lt;NA&gt; no_match target</code></pre>
+</div>
+<div id="ambiguous-source-records" class="section level3">
+<h3>Ambiguous source records</h3>
+<p>Two source observers share <code>person-duplicate</code>; rebound
+returns <code>ambiguous</code> and retains both source row indexes.</p>
+<div class="sourceCode" id="cb41"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" tabindex="-1"></a><span class="co"># Retain both source row indexes when a technical ID identifies two observers.</span></span>
+<span id="cb41-2"><a href="#cb41-2" tabindex="-1"></a><span class="fu">map_reference_values</span>(mapping_references, <span class="st">&quot;observers&quot;</span>, <span class="st">&quot;person-duplicate&quot;</span>, <span class="at">source_lookup =</span> <span class="st">&quot;id&quot;</span>)[</span>
+<span id="cb41-3"><a href="#cb41-3" tabindex="-1"></a>  <span class="fu">c</span>(<span class="st">&quot;source_value&quot;</span>, <span class="st">&quot;target_value&quot;</span>, <span class="st">&quot;status&quot;</span>, <span class="st">&quot;stage&quot;</span>, <span class="st">&quot;source_rows&quot;</span>)]</span></code></pre></div>
+<pre><code>##       source_value target_value    status  stage source_rows
+## 1 person-duplicate         &lt;NA&gt; ambiguous source        5, 6</code></pre>
+</div>
+<div id="conflicting-csv-correspondences" class="section level3">
+<h3>Conflicting CSV correspondences</h3>
+<p><code>station-conflict</code> has two different target values; both
+are retained without selecting either one.</p>
+<div class="sourceCode" id="cb43"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" tabindex="-1"></a><span class="co"># Display both conflicting correspondence values without choosing a target.</span></span>
+<span id="cb43-2"><a href="#cb43-2" tabindex="-1"></a><span class="fu">map_reference_values</span>(mapping_references, <span class="st">&quot;stations&quot;</span>, <span class="st">&quot;station-conflict&quot;</span>)[</span>
+<span id="cb43-3"><a href="#cb43-3" tabindex="-1"></a>  <span class="fu">c</span>(<span class="st">&quot;source_value&quot;</span>, <span class="st">&quot;target_value&quot;</span>, <span class="st">&quot;status&quot;</span>, <span class="st">&quot;stage&quot;</span>, <span class="st">&quot;correspondence_values&quot;</span>)]</span></code></pre></div>
+<pre><code>##       source_value target_value    status          stage correspondence_values
+## 1 station-conflict         &lt;NA&gt; ambiguous correspondence              001, 002</code></pre>
+</div>
+</div>
+<div id="selection-reuse-and-provenance" class="section level2">
+<h2>Selection, reuse and provenance</h2>
+<div id="identical-pairs-do-not-create-ambiguity-repeated-inputs-retain-their-order" class="section level3">
+<h3>Identical pairs do not create ambiguity; repeated inputs retain
+their order</h3>
+<p>The repeated <code>station-north,001</code> pair represents one
+correspondence, and every input still gets its own result row.</p>
+<div class="sourceCode" id="cb45"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" tabindex="-1"></a><span class="co"># Preserve input order and repeated result rows while deduplicating identical CSV pairs.</span></span>
+<span id="cb45-2"><a href="#cb45-2" tabindex="-1"></a><span class="fu">map_reference_values</span>(mapping_references, <span class="st">&quot;stations&quot;</span>, <span class="fu">c</span>(<span class="st">&quot;station-south&quot;</span>, <span class="st">&quot;station-north&quot;</span>, <span class="st">&quot;station-north&quot;</span>))[, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>]</span></code></pre></div>
+<pre><code>##    source_value target_value   status  stage
+## 1 station-south          002 resolved target
+## 2 station-north          001 resolved target
+## 3 station-north          001 resolved target</code></pre>
+</div>
+<div id="alternatives-require-explicit-selection" class="section level3">
+<h3>Alternatives require explicit selection</h3>
+<p>An observer input could be an ID or a name, so omitting the selector
+produces a configuration error.</p>
+<div class="sourceCode" id="cb47"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" tabindex="-1"></a><span class="co"># Display the selector error as text so the remaining examples can continue.</span></span>
+<span id="cb47-2"><a href="#cb47-2" tabindex="-1"></a><span class="fu">tryCatch</span>(<span class="fu">map_reference_values</span>(mapping_references, <span class="st">&quot;observers&quot;</span>, <span class="st">&quot;person-alice&quot;</span>), <span class="at">error =</span> conditionMessage)</span></code></pre></div>
+<pre><code>## [1] &quot;Mapping selectors must identify exactly one alternative for observers.&quot;</code></pre>
+</div>
+<div id="prepare-only-the-required-target" class="section level3">
+<h3>Prepare only the required target</h3>
+<p>Preparing only stations needs the target station data and CSV; source
+rows and observer data are unnecessary.</p>
+<div class="sourceCode" id="cb49"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" tabindex="-1"></a><span class="co"># Prepare only the target station table and its correspondence CSV.</span></span>
+<span id="cb49-2"><a href="#cb49-2" tabindex="-1"></a>mapping_station_references <span class="ot">&lt;-</span> <span class="fu">prepare_mapping_references</span>(</span>
+<span id="cb49-3"><a href="#cb49-3" tabindex="-1"></a>  mapping_configuration, references_configurations, <span class="at">targets =</span> <span class="st">&quot;stations&quot;</span>, <span class="at">offline =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb49-4"><a href="#cb49-4" tabindex="-1"></a><span class="co"># Resolve a station using that smaller prepared selection.</span></span>
+<span id="cb49-5"><a href="#cb49-5" tabindex="-1"></a><span class="fu">map_reference_values</span>(mapping_station_references, <span class="st">&quot;stations&quot;</span>, <span class="st">&quot;station-north&quot;</span>)[, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>]</span></code></pre></div>
+<pre><code>##    source_value target_value   status  stage
+## 1 station-north          001 resolved target</code></pre>
+<p>Unmapped source records do not prevent preparation; resolution
+considers only the supplied input values.</p>
+</div>
+<div id="preserve-provenance" class="section level3">
+<h3>Preserve provenance</h3>
+<p>Results identify the selected mapping, target catalogue revision and
+correspondence checksum.</p>
+<div class="sourceCode" id="cb51"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" tabindex="-1"></a><span class="co"># Retain a complete mapping result, including its provenance attribute.</span></span>
+<span id="cb51-2"><a href="#cb51-2" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">map_reference_values</span>(mapping_references, <span class="st">&quot;stations&quot;</span>, <span class="st">&quot;station-north&quot;</span>)</span>
+<span id="cb51-3"><a href="#cb51-3" tabindex="-1"></a><span class="co"># Extract the provenance recorded during preparation and resolution.</span></span>
+<span id="cb51-4"><a href="#cb51-4" tabindex="-1"></a>provenance <span class="ot">&lt;-</span> <span class="fu">attr</span>(result, <span class="st">&quot;provenance&quot;</span>)</span>
+<span id="cb51-5"><a href="#cb51-5" tabindex="-1"></a><span class="co"># Display the selected source table, lookup, correspondence file and target property.</span></span>
+<span id="cb51-6"><a href="#cb51-6" tabindex="-1"></a>provenance<span class="sc">$</span>mapping</span></code></pre></div>
+<pre><code>## $source
+## $source$table
+## [1] &quot;stations&quot;
+## 
+## $source$lookup
+## [1] &quot;id&quot;
+## 
+## 
+## $file
+## [1] &quot;/tmp/RtmpURvqNL/Rinst82e6994a1d5/form.model/examples/survey/correspondences/stations.csv&quot;
+## 
+## $lookup
+## [1] &quot;code&quot;
+## 
+## $property
+## [1] &quot;code&quot;</code></pre>
+<div class="sourceCode" id="cb53"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" tabindex="-1"></a><span class="co"># Display the target table identity and its published data version.</span></span>
+<span id="cb53-2"><a href="#cb53-2" tabindex="-1"></a>provenance<span class="sc">$</span>target_catalogue<span class="sc">$</span>table[<span class="fu">c</span>(<span class="st">&quot;id&quot;</span>, <span class="st">&quot;version&quot;</span>)]</span></code></pre></div>
+<pre><code>##         id version
+## 3 stations   1.1.0</code></pre>
+<div class="sourceCode" id="cb55"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" tabindex="-1"></a><span class="co"># Display the checksum identifying the correspondence file used for this result.</span></span>
+<span id="cb55-2"><a href="#cb55-2" tabindex="-1"></a>provenance<span class="sc">$</span>correspondence<span class="sc">$</span>sha256</span></code></pre></div>
+<pre><code>## [1] &quot;5511e117e66d622ce64057ae7fb66a6a340d9668f13e9842ce42f0b52e156567&quot;</code></pre>
+</div>
+<div id="clean-up-temporary-caches" class="section level3">
+<h3>Clean up temporary caches</h3>
+<p>Remove all temporary caches created by the example after the last
+mapping statement.</p>
+<div class="sourceCode" id="cb57"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" tabindex="-1"></a><span class="co"># Visit both source and target configurations.</span></span>
+<span id="cb57-2"><a href="#cb57-2" tabindex="-1"></a><span class="cf">for</span> (references_configuration <span class="cf">in</span> references_configurations) {</span>
+<span id="cb57-3"><a href="#cb57-3" tabindex="-1"></a>  <span class="co"># Visit each catalogue configured on that side of the mapping.</span></span>
+<span id="cb57-4"><a href="#cb57-4" tabindex="-1"></a>  <span class="cf">for</span> (catalogue <span class="cf">in</span> references_configuration<span class="sc">$</span>catalogues) {</span>
+<span id="cb57-5"><a href="#cb57-5" tabindex="-1"></a>    <span class="co"># Remove its temporary cache after all examples have finished.</span></span>
+<span id="cb57-6"><a href="#cb57-6" tabindex="-1"></a>    <span class="fu">unlink</span>(catalogue<span class="sc">$</span>source<span class="sc">$</span>cache, <span class="at">recursive =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb57-7"><a href="#cb57-7" tabindex="-1"></a>  }</span>
+<span id="cb57-8"><a href="#cb57-8" tabindex="-1"></a>}</span></code></pre></div>
+</div>
+</div>
+<div id="configuration-resources" class="section level2">
+<h2>Configuration resources</h2>
+<p>See <a href="resources.html#mapping-configuration-schema">Package
+resources</a> for the schema, fields and defaults.</p>
+</div>
+<div id="correspondence-sources" class="section level2">
+<h2>Correspondence sources</h2>
+<div id="property-from-a-source-record" class="section level3">
+<h3>Property from a source record</h3>
+<p>Rebound follows three steps:</p>
+<ol style="list-style-type: decimal">
+<li>Find the source record using the effective source lookup.</li>
+<li>Read the column named by <code>source.property</code> and submit its
+value to the target lookup.</li>
+<li>Return the target record’s configured property.</li>
+</ol>
+<ul>
+<li>Both lookups retain their configured aliases, case handling and
+normalized-name matching.</li>
+<li>A missing or ambiguous source record remains unresolved before
+property extraction.</li>
+</ul>
+</div>
+<div id="explicit-correspondence-file" class="section level3">
+<h3>Explicit correspondence file</h3>
+<p>The <a href="resources.html#correspondence-files">correspondence file
+contract</a> defines the CSV format and paths.</p>
+<p>Resolution follows two steps:</p>
+<ol style="list-style-type: decimal">
+<li>Match the supplied input <strong>exactly and
+case-sensitively</strong> against <code>source_value</code>.</li>
+<li>Submit the corresponding <code>target_value</code> to the target
+lookup, using that lookup’s matching behaviour.</li>
+</ol>
+<p>The source lookup identifies the input column; it does not load a
+source record or apply source aliases.</p>
+<p><strong>Repeated correspondences:</strong></p>
+<ul>
+<li>Identical duplicate pairs represent one correspondence.</li>
+<li>Several source values may share a target.</li>
+<li>Conflicting targets for one source value remain ambiguous.</li>
+</ul>
+<p><strong>If no correspondence exists:</strong> the input remains
+unresolved, without falling back to the input or another value.</p>
+</div>
+<div id="unchanged-input" class="section level3">
+<h3>Unchanged input</h3>
+<p>Without <code>source.property</code> or <code>file</code>, submit the
+supplied value directly to the target lookup.</p>
+<ul>
+<li>No source catalogue data is needed.</li>
+<li>No source aliases are resolved.</li>
+</ul>
+</div>
+</div>
+<div id="catalogue-matching" class="section level2">
+<h2>Catalogue matching</h2>
+<p>Catalogue lookups reuse <code>reference_index()</code> and
+<code>reference_match_rows()</code> in this order:</p>
+<ol style="list-style-type: decimal">
+<li>Exact matching.</li>
+<li>Catalogue aliases.</li>
+<li>Configured normalized-name matching.</li>
+</ol>
+<p>Keep these distinctions in mind:</p>
+<ul>
+<li>Correspondence files remain separate from catalogue aliases.</li>
+<li>Multiple matching records remain candidates, even when their
+requested property values agree.</li>
+<li>Name normalization supports comparison; it does not prove
+identity.</li>
+</ul>
+</div>
+<div id="validation-boundaries" class="section level2">
+<h2>Validation boundaries</h2>
+<p>Validation happens in stages:</p>
+<ol style="list-style-type: decimal">
+<li><strong>YAML structure:</strong> check the configuration, lookup
+defaults and duplicate mapping selections without loading data.</li>
+<li><strong>Declarations:</strong> check configuration names, catalogue
+IDs, table IDs and lookups against reference configurations.</li>
+<li><strong>Loaded resources:</strong> check actual columns and values;
+check correspondence-file existence and CSV structure.</li>
+</ol>
+<p>Within a target table, the source table, source lookup, target lookup
+and returned property identify an alternative.</p>
+<p>Duplicate alternatives and ambiguous selections are rejected; their
+position in the list never decides the result.</p>
+<p>During resolution:</p>
+<ul>
+<li>Rebound needs both catalogues’ data; CSV and unchanged-input
+mappings need target data only.</li>
+<li>Check coverage only for encountered inputs and reuse lookups for
+repeated values within the same mapping.</li>
+<li>Distinguish missing input, missing source records, missing
+properties, no match and ambiguity.</li>
+<li>Retain source and target values, the selected mapping, catalogue
+revisions and correspondence-file checksum.</li>
+</ul>
+<p>The caller decides whether an unresolved result blocks a field, row
+or export.</p>
+<p>No correspondence silently substitutes zero, false or an unknown
+code.</p>
+</div>
+<div id="r-api" class="section level2">
+<h2>R API</h2>
+<div id="from-configuration-to-results" class="section level3">
+<h3>From configuration to results</h3>
+<ol style="list-style-type: decimal">
+<li><strong>Read</strong> with
+<code>read_mapping_configuration(path)</code>: validate YAML, apply
+lookup defaults and make file paths absolute.</li>
+<li><strong>Check declarations</strong> with
+<code>resolve_mapping_lookups()</code>: verify configuration, catalogue,
+table and lookup selections.</li>
+<li><strong>Prepare</strong> with
+<code>prepare_mapping_references()</code>: load selected mappings and
+their dependencies, and build indexes.</li>
+<li><strong>Resolve</strong> with <code>map_reference_values()</code>:
+translate encountered values for one selected mapping.</li>
+</ol>
+<p>Reading the YAML does not open correspondence files or retrieve
+catalogue data.</p>
+</div>
+<div id="control-preparation-and-selection" class="section level3">
+<h3>Control preparation and selection</h3>
+<ul>
+<li>Omit <code>targets</code> to prepare all mappings, or supply only
+the target tables needed by the current dataset.</li>
+<li>Preparation shares retrieved tables and lookup indexes; only rebound
+loads source data.</li>
+<li>Use <code>source_table</code>, <code>source_lookup</code>,
+<code>target_lookup</code> and <code>property</code> to select one
+alternative when needed.</li>
+<li>Selection must identify exactly one alternative before any values
+are resolved.</li>
+</ul>
+</div>
+<div id="read-the-result" class="section level3">
+<h3>Read the result</h3>
+<p>The result contains <strong>one row per input</strong>, preserving
+order and duplicates; repeated inputs share resolution work.</p>
+<p>The <code>status</code> column explains the outcome:</p>
+<table>
+<colgroup>
+<col width="29%" />
+<col width="70%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Status</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>resolved</code></td>
+<td>A single target value was resolved.</td>
+</tr>
+<tr class="even">
+<td><code>missing_input</code></td>
+<td>The input is <code>NULL</code>, <code>NA</code> or empty text.</td>
+</tr>
+<tr class="odd">
+<td><code>missing_source_record</code></td>
+<td>The source lookup found no record.</td>
+</tr>
+<tr class="even">
+<td><code>missing_property</code></td>
+<td>A required source or target property is empty.</td>
+</tr>
+<tr class="odd">
+<td><code>no_match</code></td>
+<td>There is no CSV correspondence or no target match.</td>
+</tr>
+<tr class="even">
+<td><code>ambiguous</code></td>
+<td>Multiple records or conflicting CSV target values remain.</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>stage</code> column locates it: <code>input</code>,
+<code>source</code>, <code>correspondence</code> or
+<code>target</code>.</p>
+<p>Only <code>resolved</code> rows receive a <code>target_value</code>.
+Numeric and logical inputs are rejected rather than converted.</p>
+<p>Additional details remain available:</p>
+<ul>
+<li><code>source_rows</code> and <code>target_rows</code>: matching row
+indexes.</li>
+<li><code>target_candidates</code>: candidate target values.</li>
+<li><code>correspondence_values</code>: values obtained before the
+target lookup.</li>
+<li>The <code>provenance</code> attribute: selected mapping, YAML
+checksum, catalogue revisions and correspondence checksum.</li>
+</ul>
+<p>Ambiguous source rows remain unresolved even when their extracted
+properties agree.</p>
+</div>
+<div id="handle-errors-separately" class="section level3">
+<h3>Handle errors separately</h3>
+<p>Invalid declarations, malformed files, missing columns and retrieval
+failures raise errors before row resolution.</p>
+<p>The caller handles these errors and decides the consequences of
+unresolved row statuses.</p>
+</div>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

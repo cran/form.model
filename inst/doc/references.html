@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Work with reference catalogues</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Work with reference catalogues</h1>
+
+
+
+<div id="about-this-guide" class="section level2">
+<h2>About this guide</h2>
+<blockquote>
+<p>This guide prepares the survey references, finds matching rows and
+demonstrates private catalogue configuration.</p>
+</blockquote>
+<p>Read the <a href="terminology.html">Terminology</a> for the concepts
+used in this guide.</p>
+<p>Find the schemas and example downloads in <a href="resources.html">Package resources</a>.</p>
+</div>
+<div id="prepare-references-from-a-form-model" class="section level2">
+<h2>Prepare references from a form model</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(form.model)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="co"># Load the survey form model.</span></span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>form_model_definition <span class="ot">&lt;-</span> <span class="fu">read_form_model</span>(<span class="st">&quot;examples/survey/form.yaml&quot;</span>, <span class="st">&quot;form.model&quot;</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a><span class="co"># Read the survey catalogue sources and lookup settings.</span></span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>reference_configuration <span class="ot">&lt;-</span> <span class="fu">read_reference_configuration</span>(</span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a>  <span class="fu">system.file</span>(<span class="st">&quot;examples&quot;</span>, <span class="st">&quot;survey&quot;</span>, <span class="st">&quot;references.yaml&quot;</span>, <span class="at">package =</span> <span class="st">&quot;form.model&quot;</span>))</span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a><span class="co"># Use a temporary cache for all catalogue sources in this vignette.</span></span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a>reference_cache_directory <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="st">&quot;survey-cache-&quot;</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a><span class="cf">for</span> (catalogue <span class="cf">in</span> <span class="fu">names</span>(reference_configuration<span class="sc">$</span>catalogues))</span>
+<span id="cb1-10"><a href="#cb1-10" tabindex="-1"></a>  reference_configuration<span class="sc">$</span>catalogues[[catalogue]]<span class="sc">$</span>source<span class="sc">$</span>cache <span class="ot">&lt;-</span> reference_cache_directory</span>
+<span id="cb1-11"><a href="#cb1-11" tabindex="-1"></a><span class="co"># Prepare the tables and lookups required by the form model using the configured sources.</span></span>
+<span id="cb1-12"><a href="#cb1-12" tabindex="-1"></a>reference_preparation <span class="ot">&lt;-</span> <span class="fu">prepare_model_references</span>(</span>
+<span id="cb1-13"><a href="#cb1-13" tabindex="-1"></a>  form_model_definition, reference_configuration)</span>
+<span id="cb1-14"><a href="#cb1-14" tabindex="-1"></a><span class="co"># Display the prepared reference identifiers.</span></span>
+<span id="cb1-15"><a href="#cb1-15" tabindex="-1"></a><span class="fu">names</span>(reference_preparation<span class="sc">$</span>references)</span></code></pre></div>
+<pre><code>## [1] &quot;registries/contacts/email&quot; &quot;code_lists/stations/code&quot; 
+## [3] &quot;code_lists/observers/code&quot;</code></pre>
+<p>Aliases belong to their catalogue and use its authentication,
+checksums and cache. The catalogue row uses ID <code>_aliases_</code>
+and domain <code>catalogue</code>. Its path is
+<code>catalogue_aliases.csv</code>, relative to its catalogue source
+directory. Each row identifies a table, column, alias and canonical
+value; canonical targets must exist.</p>
+<p>Aliases are grouped once by table and column, then applied
+automatically by each required lookup. Consumers do not extract or pass
+alias mappings. For inspection, a prepared lookup’s
+<code>$aliases</code> contains only that lookup’s mappings.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="co"># Select the prepared station lookup.</span></span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>reference_station_snapshot <span class="ot">&lt;-</span> reference_preparation<span class="sc">$</span>references[[<span class="st">&quot;code_lists/stations/code&quot;</span>]]</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="co"># Find the canonical station row using its alias.</span></span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="fu">reference_match_rows</span>(reference_station_snapshot, <span class="st">&quot;OLD-STATION&quot;</span>)</span></code></pre></div>
+<pre><code>## [[1]]
+## [1] 1</code></pre>
+</div>
+<div id="retrieve-tables-explicitly" class="section level2">
+<h2>Retrieve tables explicitly</h2>
+<p>The survey form model declares the code lists <code>stations</code>
+and <code>observers</code> and the registry <code>contacts</code>. The
+public example catalogues use those exact lowercase IDs.</p>
+<p>This example uses the installed catalogues and reuses the temporary
+cache created above.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="co"># Configure the installed code-list source.</span></span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>reference_source_configuration <span class="ot">&lt;-</span> <span class="fu">reference_source</span>(</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>  <span class="fu">system.file</span>(<span class="st">&quot;examples&quot;</span>, <span class="st">&quot;survey&quot;</span>, <span class="st">&quot;catalogue&quot;</span>, <span class="st">&quot;code_lists&quot;</span>, <span class="at">package =</span> <span class="st">&quot;form.model&quot;</span>), reference_cache_directory</span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>)</span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="co"># Retrieve the selected code-list tables and verify their checksums.</span></span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a>reference_values <span class="ot">&lt;-</span> <span class="fu">get_reference_tables</span>(<span class="fu">c</span>(<span class="st">&quot;observers&quot;</span>, <span class="st">&quot;stations&quot;</span>), reference_source_configuration)</span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a><span class="co"># Display the selected reference rows or values.</span></span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a>reference_values<span class="sc">$</span>data<span class="sc">$</span>stations</span></code></pre></div>
+<pre><code>##   code               name
+## 1  001      North station
+## 2  002      South station
+## 3 ST01 Survey station one
+## 4 ST02 Survey station two</code></pre>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="co"># Display the selected reference rows or values.</span></span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>reference_values<span class="sc">$</span>data<span class="sc">$</span>observers</span></code></pre></div>
+<pre><code>##         code                name
+## 1      ALICE       Alice Example
+## 2        BOB         Bob Example
+## 3 observer-1 Survey Observer One
+## 4 observer-2 Survey Observer Two</code></pre>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="co"># Configure the reference catalogue sources.</span></span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>reference_registry_source <span class="ot">&lt;-</span> <span class="fu">reference_source</span>(</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>  <span class="fu">system.file</span>(<span class="st">&quot;examples&quot;</span>, <span class="st">&quot;survey&quot;</span>, <span class="st">&quot;catalogue&quot;</span>, <span class="st">&quot;registries&quot;</span>, <span class="at">package =</span> <span class="st">&quot;form.model&quot;</span>), reference_cache_directory</span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a>)</span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a><span class="co"># Retrieve the selected reference tables and verify their checksums.</span></span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a>reference_registry_tables <span class="ot">&lt;-</span> <span class="fu">get_reference_tables</span>(<span class="st">&quot;contacts&quot;</span>, reference_registry_source)</span>
+<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a><span class="co"># Display the selected reference rows or values.</span></span>
+<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a>reference_registry_tables<span class="sc">$</span>data<span class="sc">$</span>contacts<span class="sc">$</span>email</span></code></pre></div>
+<pre><code>## [1] &quot;alice@example.org&quot;  &quot;bob@example.org&quot;    &quot;survey@example.org&quot;</code></pre>
+<p>All CSV columns remain text. Station code <code>001</code> keeps its
+leading zeros.</p>
+<p><code>reference_values$catalogue</code> contains versions, source
+dates, paths and checksums for the selected references.</p>
+<p><code>reference_values$paths</code> points to verified local files.
+<code>reference_values$publication</code> identifies the catalogue
+used.</p>
+</div>
+<div id="use-configured-lookups" class="section level2">
+<h2>Use configured lookups</h2>
+<p>The survey configuration declares lookups for both catalogues.</p>
+<p>See <a href="resources.html#reference-configuration-schema">Package
+resources</a> for the fields and defaults.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="co"># Resolve reference lookups without changing the original form model.</span></span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>reference_resolved_form_model <span class="ot">&lt;-</span> <span class="fu">resolve_reference_lookups</span>(form_model_definition, reference_configuration)</span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a><span class="co"># Group the downloaded tables by their configured catalogue names.</span></span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a>reference_catalogues <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">code_lists =</span> reference_values<span class="sc">$</span>data, <span class="at">registries =</span> reference_registry_tables<span class="sc">$</span>data)</span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a></span>
+<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a><span class="co"># Build every declared lookup using the downloaded tables.</span></span>
+<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a>reference_indexes <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">names</span>(reference_configuration<span class="sc">$</span>catalogues), <span class="cf">function</span>(catalogue) {</span>
+<span id="cb11-8"><a href="#cb11-8" tabindex="-1"></a>  <span class="co"># Read the table lookup definitions for this catalogue.</span></span>
+<span id="cb11-9"><a href="#cb11-9" tabindex="-1"></a>  reference_tables <span class="ot">&lt;-</span> reference_configuration<span class="sc">$</span>catalogues[[catalogue]]<span class="sc">$</span>tables</span>
+<span id="cb11-10"><a href="#cb11-10" tabindex="-1"></a>  <span class="co"># Build the configured lookups for each table.</span></span>
+<span id="cb11-11"><a href="#cb11-11" tabindex="-1"></a>  <span class="fu">lapply</span>(<span class="fu">names</span>(reference_tables), <span class="cf">function</span>(table) {</span>
+<span id="cb11-12"><a href="#cb11-12" tabindex="-1"></a>    <span class="co"># Create a lookup index for each declared column.</span></span>
+<span id="cb11-13"><a href="#cb11-13" tabindex="-1"></a>    reference_table_lookups <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">names</span>(reference_tables[[table]]), <span class="cf">function</span>(column) {</span>
+<span id="cb11-14"><a href="#cb11-14" tabindex="-1"></a>      <span class="co"># Apply the column matching settings to the complete table.</span></span>
+<span id="cb11-15"><a href="#cb11-15" tabindex="-1"></a>      <span class="fu">do.call</span>(reference_index, <span class="fu">c</span>(</span>
+<span id="cb11-16"><a href="#cb11-16" tabindex="-1"></a>        <span class="fu">list</span>(<span class="at">data =</span> reference_catalogues[[catalogue]][[table]], <span class="at">column =</span> column),</span>
+<span id="cb11-17"><a href="#cb11-17" tabindex="-1"></a>        reference_tables[[table]][[column]][<span class="fu">c</span>(<span class="st">&quot;matching&quot;</span>, <span class="st">&quot;ignore_case&quot;</span>)]</span>
+<span id="cb11-18"><a href="#cb11-18" tabindex="-1"></a>      ))</span>
+<span id="cb11-19"><a href="#cb11-19" tabindex="-1"></a>    })</span>
+<span id="cb11-20"><a href="#cb11-20" tabindex="-1"></a>    <span class="co"># Name the indexes after their lookup columns.</span></span>
+<span id="cb11-21"><a href="#cb11-21" tabindex="-1"></a>    <span class="fu">names</span>(reference_table_lookups) <span class="ot">&lt;-</span> <span class="fu">names</span>(reference_tables[[table]])</span>
+<span id="cb11-22"><a href="#cb11-22" tabindex="-1"></a>    <span class="co"># Return the named indexes for this table.</span></span>
+<span id="cb11-23"><a href="#cb11-23" tabindex="-1"></a>    reference_table_lookups</span>
+<span id="cb11-24"><a href="#cb11-24" tabindex="-1"></a>  }) <span class="sc">|&gt;</span> stats<span class="sc">::</span><span class="fu">setNames</span>(<span class="fu">names</span>(reference_tables))</span>
+<span id="cb11-25"><a href="#cb11-25" tabindex="-1"></a>}) <span class="sc">|&gt;</span> stats<span class="sc">::</span><span class="fu">setNames</span>(<span class="fu">names</span>(reference_configuration<span class="sc">$</span>catalogues))</span>
+<span id="cb11-26"><a href="#cb11-26" tabindex="-1"></a></span>
+<span id="cb11-27"><a href="#cb11-27" tabindex="-1"></a><span class="co"># Select the station-code lookup index.</span></span>
+<span id="cb11-28"><a href="#cb11-28" tabindex="-1"></a>reference_station_index <span class="ot">&lt;-</span> reference_indexes<span class="sc">$</span>code_lists<span class="sc">$</span>stations<span class="sc">$</span>code</span>
+<span id="cb11-29"><a href="#cb11-29" tabindex="-1"></a><span class="co"># Find the station rows matching the submitted code.</span></span>
+<span id="cb11-30"><a href="#cb11-30" tabindex="-1"></a>reference_station_rows <span class="ot">&lt;-</span> <span class="fu">reference_match_rows</span>(reference_station_index, <span class="st">&quot;001&quot;</span>)</span>
+<span id="cb11-31"><a href="#cb11-31" tabindex="-1"></a><span class="co"># Display the selected reference rows or values.</span></span>
+<span id="cb11-32"><a href="#cb11-32" tabindex="-1"></a>reference_station_index<span class="sc">$</span>data[reference_station_rows[[<span class="dv">1</span>]], , drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span></code></pre></div>
+<pre><code>##   code          name
+## 1  001 North station</code></pre>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="co"># Select the observer-code lookup index.</span></span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>reference_observer_index <span class="ot">&lt;-</span> reference_indexes<span class="sc">$</span>code_lists<span class="sc">$</span>observers<span class="sc">$</span>code</span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a><span class="co"># Find observer rows using case-insensitive comparison.</span></span>
+<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a>reference_observer_rows <span class="ot">&lt;-</span> <span class="fu">reference_match_rows</span>(reference_observer_index, <span class="st">&quot;alice&quot;</span>)</span>
+<span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a><span class="co"># Display the selected reference rows or values.</span></span>
+<span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a>reference_observer_index<span class="sc">$</span>data[reference_observer_rows[[<span class="dv">1</span>]], , drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span></code></pre></div>
+<pre><code>##    code          name
+## 1 ALICE Alice Example</code></pre>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a><span class="co"># Select the contact-email lookup index.</span></span>
+<span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a>reference_email_index <span class="ot">&lt;-</span> reference_indexes<span class="sc">$</span>registries<span class="sc">$</span>contacts<span class="sc">$</span>email</span>
+<span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a><span class="co"># Find contact rows matching the submitted email.</span></span>
+<span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a>reference_email_rows <span class="ot">&lt;-</span> <span class="fu">reference_match_rows</span>(reference_email_index, <span class="st">&quot;ALICE@EXAMPLE.ORG&quot;</span>)</span>
+<span id="cb15-5"><a href="#cb15-5" tabindex="-1"></a><span class="co"># Display the selected reference rows or values.</span></span>
+<span id="cb15-6"><a href="#cb15-6" tabindex="-1"></a>reference_email_index<span class="sc">$</span>data[reference_email_rows[[<span class="dv">1</span>]], , drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span></code></pre></div>
+<pre><code>##               email          name
+## 1 alice@example.org Alice Example</code></pre>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a><span class="co"># Select the contact-name lookup index.</span></span>
+<span id="cb17-2"><a href="#cb17-2" tabindex="-1"></a>reference_name_index <span class="ot">&lt;-</span> reference_indexes<span class="sc">$</span>registries<span class="sc">$</span>contacts<span class="sc">$</span>name</span>
+<span id="cb17-3"><a href="#cb17-3" tabindex="-1"></a><span class="co"># Compare a reordered name and an unknown name.</span></span>
+<span id="cb17-4"><a href="#cb17-4" tabindex="-1"></a>reference_name_rows <span class="ot">&lt;-</span> <span class="fu">reference_match_rows</span>(reference_name_index, <span class="fu">c</span>(<span class="st">&quot;Example Alice&quot;</span>, <span class="st">&quot;Unknown&quot;</span>))</span>
+<span id="cb17-5"><a href="#cb17-5" tabindex="-1"></a><span class="co"># Display the number of matching rows for each submitted value.</span></span>
+<span id="cb17-6"><a href="#cb17-6" tabindex="-1"></a><span class="fu">lengths</span>(reference_name_rows)</span></code></pre></div>
+<pre><code>## [1] 1 0</code></pre>
+<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" tabindex="-1"></a><span class="co"># Display the selected reference rows or values.</span></span>
+<span id="cb19-2"><a href="#cb19-2" tabindex="-1"></a>reference_name_index<span class="sc">$</span>data[reference_name_rows[[<span class="dv">1</span>]], , drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span></code></pre></div>
+<pre><code>##               email          name
+## 1 alice@example.org Alice Example</code></pre>
+<p>The results retain canonical values and complete rows. Unknown values
+return no matching rows.</p>
+</div>
+<div id="reuse-the-cache" class="section level2">
+<h2>Reuse the cache</h2>
+<p>Online calls fetch the YAML metadata first. CSVs are reused when
+their verified checksums match.</p>
+<p>Changed files are downloaded temporarily, checked, then installed in
+the cache.</p>
+<p>Missing HTTP files download concurrently, with four requests at a
+time by default. Set <code>max_connections</code> in
+<code>reference_source()</code> to change that limit.</p>
+<p>A failed download raises an error and leaves previous verified files
+intact. It never silently returns stale data.</p>
+<p>Offline mode makes no source requests and fails if a required cached
+file is missing or corrupt.</p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" tabindex="-1"></a><span class="co"># Retrieve verified tables from the local cache without contacting the source.</span></span>
+<span id="cb21-2"><a href="#cb21-2" tabindex="-1"></a>reference_cached_tables <span class="ot">&lt;-</span> <span class="fu">get_reference_tables</span>(<span class="fu">c</span>(<span class="st">&quot;observers&quot;</span>, <span class="st">&quot;stations&quot;</span>), reference_source_configuration, <span class="at">offline =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb21-3"><a href="#cb21-3" tabindex="-1"></a><span class="co"># Display the selected reference rows or values.</span></span>
+<span id="cb21-4"><a href="#cb21-4" tabindex="-1"></a>reference_cached_tables<span class="sc">$</span>data<span class="sc">$</span>stations<span class="sc">$</span>code</span></code></pre></div>
+<pre><code>## [1] &quot;001&quot;  &quot;002&quot;  &quot;ST01&quot; &quot;ST02&quot;</code></pre>
+<p>Concurrent catalogue updates to the same cache are rejected with a
+busy-cache error.</p>
+<p>If a process was killed, remove its <code>.catalogue-lock</code>
+directory only after confirming no process still uses that cache.</p>
+</div>
+<div id="read-references-without-a-model" class="section level2">
+<h2>Read references without a model</h2>
+<div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" tabindex="-1"></a><span class="co"># Configure the reference catalogue sources.</span></span>
+<span id="cb23-2"><a href="#cb23-2" tabindex="-1"></a>reference_station_tables <span class="ot">&lt;-</span> <span class="fu">get_reference_tables</span>(<span class="st">&quot;stations&quot;</span>, reference_source_configuration)</span>
+<span id="cb23-3"><a href="#cb23-3" tabindex="-1"></a><span class="co"># Display the selected reference rows or values.</span></span>
+<span id="cb23-4"><a href="#cb23-4" tabindex="-1"></a>reference_station_tables<span class="sc">$</span>data<span class="sc">$</span>stations</span></code></pre></div>
+<pre><code>##   code               name
+## 1  001      North station
+## 2  002      South station
+## 3 ST01 Survey station one
+## 4 ST02 Survey station two</code></pre>
+<p>IDs must match exactly; there is no prefix stripping, case conversion
+or inferred alias mapping.</p>
+</div>
+<div id="authenticate-a-private-registry-source" class="section level2">
+<h2>Authenticate a private registry source</h2>
+<p>This example loads the survey registries from an Apache directory
+protected by Basic authentication over HTTPS.</p>
+<div id="publish-and-protect-the-survey-registries" class="section level3">
+<h3>1. Publish and protect the survey registries</h3>
+<p>Copy the installed survey reference directory to your private HTTPS
+directory:</p>
+<div class="sourceCode" id="cb25"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" tabindex="-1"></a><span class="co"># Locate the installed example resources.</span></span>
+<span id="cb25-2"><a href="#cb25-2" tabindex="-1"></a><span class="fu">system.file</span>(<span class="st">&quot;examples&quot;</span>, <span class="st">&quot;survey&quot;</span>, <span class="st">&quot;catalogue&quot;</span>, <span class="st">&quot;registries&quot;</span>, <span class="at">package =</span> <span class="st">&quot;form.model&quot;</span>)</span></code></pre></div>
+<p>Keep its directory layout. Apache must protect the whole directory,
+including metadata, data and aliases.</p>
+<p>Use the final HTTPS URL: authenticated downloads do not follow
+redirects.</p>
+</div>
+<div id="configure-the-source-in-yaml" class="section level3">
+<h3>2. Configure the source in YAML</h3>
+<p>Copy the installed example to your working directory:</p>
+<div class="sourceCode" id="cb26"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" tabindex="-1"></a><span class="co"># Copy the installed example into the working directory.</span></span>
+<span id="cb26-2"><a href="#cb26-2" tabindex="-1"></a><span class="fu">file.copy</span>(</span>
+<span id="cb26-3"><a href="#cb26-3" tabindex="-1"></a>  <span class="fu">system.file</span>(<span class="st">&quot;examples&quot;</span>, <span class="st">&quot;references.private.example.yaml&quot;</span>, <span class="at">package =</span> <span class="st">&quot;form.model&quot;</span>),</span>
+<span id="cb26-4"><a href="#cb26-4" tabindex="-1"></a>  <span class="st">&quot;references.yaml&quot;</span>,</span>
+<span id="cb26-5"><a href="#cb26-5" tabindex="-1"></a>  <span class="at">overwrite =</span> <span class="cn">FALSE</span></span>
+<span id="cb26-6"><a href="#cb26-6" tabindex="-1"></a>)</span></code></pre></div>
+<p>Replace its contents with the private source settings:</p>
+<div class="sourceCode" id="cb27"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb27-1"><a href="#cb27-1" tabindex="-1"></a><span class="fu">schema_version</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;1.0.0&quot;</span></span>
+<span id="cb27-2"><a href="#cb27-2" tabindex="-1"></a><span class="fu">catalogues</span><span class="kw">:</span></span>
+<span id="cb27-3"><a href="#cb27-3" tabindex="-1"></a><span class="at">  </span><span class="fu">registries</span><span class="kw">:</span></span>
+<span id="cb27-4"><a href="#cb27-4" tabindex="-1"></a><span class="at">    </span><span class="fu">source</span><span class="kw">:</span></span>
+<span id="cb27-5"><a href="#cb27-5" tabindex="-1"></a><span class="at">      </span><span class="fu">url</span><span class="kw">:</span><span class="at"> https://references.example.org/registries/</span></span>
+<span id="cb27-6"><a href="#cb27-6" tabindex="-1"></a><span class="at">      </span><span class="fu">cache</span><span class="kw">:</span><span class="at"> cache/private-survey</span></span>
+<span id="cb27-7"><a href="#cb27-7" tabindex="-1"></a><span class="at">      </span><span class="fu">user</span><span class="kw">:</span><span class="at"> survey-reader</span></span>
+<span id="cb27-8"><a href="#cb27-8" tabindex="-1"></a><span class="at">      </span><span class="fu">password</span><span class="kw">:</span><span class="at"> !env REGISTRY_PASSWORD</span></span>
+<span id="cb27-9"><a href="#cb27-9" tabindex="-1"></a><span class="at">    </span><span class="fu">tables</span><span class="kw">:</span></span>
+<span id="cb27-10"><a href="#cb27-10" tabindex="-1"></a><span class="at">      </span><span class="fu">contacts</span><span class="kw">:</span></span>
+<span id="cb27-11"><a href="#cb27-11" tabindex="-1"></a><span class="at">        </span><span class="fu">email</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="fu">matching</span><span class="kw">:</span><span class="at"> exact</span><span class="kw">,</span><span class="at"> </span><span class="fu">ignore_case</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="kw">}</span></span></code></pre></div>
+<p>Replace the URL and user. The <code>!env</code> value names a session
+variable; the password is not stored in the file.</p>
+</div>
+<div id="enter-the-password-and-download" class="section level3">
+<h3>3. Enter the password and download</h3>
+<p>Install <code>askpass</code> once for its secure password prompt:</p>
+<div class="sourceCode" id="cb28"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" tabindex="-1"></a><span class="co"># Install the dependency needed for this example.</span></span>
+<span id="cb28-2"><a href="#cb28-2" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">&quot;askpass&quot;</span>)</span></code></pre></div>
+<p>Enter the password and read the configuration:</p>
+<div class="sourceCode" id="cb29"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" tabindex="-1"></a><span class="fu">library</span>(form.model)</span>
+<span id="cb29-2"><a href="#cb29-2" tabindex="-1"></a></span>
+<span id="cb29-3"><a href="#cb29-3" tabindex="-1"></a><span class="co"># Read the private catalogue configuration, prompting for a missing password.</span></span>
+<span id="cb29-4"><a href="#cb29-4" tabindex="-1"></a>reference_private_configuration <span class="ot">&lt;-</span> <span class="fu">read_reference_configuration</span>(<span class="st">&quot;references.yaml&quot;</span>, <span class="at">prompt =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb29-5"><a href="#cb29-5" tabindex="-1"></a></span>
+<span id="cb29-6"><a href="#cb29-6" tabindex="-1"></a><span class="co"># Retrieve the selected reference tables and verify their checksums.</span></span>
+<span id="cb29-7"><a href="#cb29-7" tabindex="-1"></a>reference_registry_tables <span class="ot">&lt;-</span> <span class="fu">get_reference_tables</span>(<span class="st">&quot;contacts&quot;</span>, reference_private_configuration<span class="sc">$</span>catalogues<span class="sc">$</span>registries<span class="sc">$</span>source)</span>
+<span id="cb29-8"><a href="#cb29-8" tabindex="-1"></a><span class="co"># Display the selected reference rows or values.</span></span>
+<span id="cb29-9"><a href="#cb29-9" tabindex="-1"></a>reference_registry_tables<span class="sc">$</span>data<span class="sc">$</span>contacts<span class="sc">$</span>email</span>
+<span id="cb29-10"><a href="#cb29-10" tabindex="-1"></a><span class="co"># &quot;alice@example.org&quot; &quot;bob@example.org&quot;</span></span></code></pre></div>
+<p>The loader uses the environment password if present; otherwise
+<code>prompt = TRUE</code> opens a secure password dialog.</p>
+<p>The answer stays in memory without changing environment variables.
+Cancellation or an empty answer raises an error.</p>
+<p>Credentials remain in the source object in memory. Do not save it to
+disk; they are not printed or cached.</p>
+<p>For CI, supply <code>REGISTRY_PASSWORD</code> from the secret store
+and keep the default <code>prompt = FALSE</code>.</p>
+<p>Use a separate cache for each authenticated identity. Downloaded
+registry data remains in that local cache.</p>
+</div>
+<div id="reuse-the-verified-cache-offline" class="section level3">
+<h3>4. Reuse the verified cache offline</h3>
+<p>After one successful download, use the same source and cache without
+contacting Apache:</p>
+<div class="sourceCode" id="cb30"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" tabindex="-1"></a><span class="co"># Retrieve the selected reference tables and verify their checksums.</span></span>
+<span id="cb30-2"><a href="#cb30-2" tabindex="-1"></a>reference_registry_tables <span class="ot">&lt;-</span> <span class="fu">get_reference_tables</span>(</span>
+<span id="cb30-3"><a href="#cb30-3" tabindex="-1"></a>  <span class="st">&quot;contacts&quot;</span>, reference_private_configuration<span class="sc">$</span>catalogues<span class="sc">$</span>registries<span class="sc">$</span>source, <span class="at">offline =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb30-4"><a href="#cb30-4" tabindex="-1"></a><span class="co"># Display the selected reference rows or values.</span></span>
+<span id="cb30-5"><a href="#cb30-5" tabindex="-1"></a>reference_registry_tables<span class="sc">$</span>data<span class="sc">$</span>contacts<span class="sc">$</span>email</span></code></pre></div>
+<p>Offline mode needs no credentials. It fails if required cached files
+are missing or fail checksum verification.</p>
+</div>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

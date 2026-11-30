@@ -708,12 +708,12 @@ details.</p>
 </div>
 <div id="pass-models-and-dependencies-explicitly" class="section level2">
 <h2>Pass models and dependencies explicitly</h2>
-<p>A future validator accepts a model, submitted data, and
-caller-supplied reference snapshots.</p>
+<p>A validator can accept a form model, submitted data and references
+prepared with <code>prepare_model_references()</code>.</p>
 <p>A form package must not fetch snapshots, connect to a database, or
 write files during package loading.</p>
-<p>Keep concrete domain definitions in the downstream package. Keep
-loader destinations and mappings in loader packages.</p>
+<p>Keep concrete form models, catalogue configurations and mappings with
+their downstream packages.</p>
 <p>Run model checks in downstream tests for every shipped resource.
 Reserve validation equivalence tests for the full proof.</p>
 </div>
